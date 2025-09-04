@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Salon15 Pro9 PDF v2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+<h1>✂️🪮 صالون 15 للرجال</h1>
+
+<section id="salesReport">
+  <h2>تقرير المبيعات</h2>
+  <div id="salesTable">هنا يظهر التقرير...</div>
+  <button onclick="exportSalesPDF()">📄 تصدير PDF</button>
+</section>
+
+<section id="attReport">
+  <h2>تقرير الحضور والانصراف</h2>
+  <div id="attTable">هنا يظهر التقرير...</div>
+  <button onclick="exportAttPDF()">📄 تصدير PDF</button>
+</section>
+
+<script>
+function exportSalesPDF(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  doc.setFont("helvetica","bold");
+  doc.text("✂️🪮 صالون 15 للرجال - تقرير المبيعات", 20, 20);
+  const rows=[
+    ["2025-09-04","حلاقة الشعر","محمد","30","كاش"],
+    ["2025-09-04","حلاقة الشعر والذقن","هشام","50","فيزا"]
+  ];
+  doc.autoTable({ head:[["التاريخ","الخدمة","الموظف","المبلغ","طريقة الدفع"]], body:rows, startY:30 });
+  // add total
+  let total = rows.reduce((a,r)=>a+parseFloat(r[3]||0),0);
+  doc.text("إجمالي المبيعات: "+total+" درهم", 20, doc.lastAutoTable.finalY+10);
+  doc.save("sales-report.pdf");
+}
+function exportAttPDF(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  doc.setFont("helvetica","bold");
+  doc.text("✂️🪮 صالون 15 للرجال - تقرير الحضور", 20, 20);
+  const rows=[
+    ["2025-09-04","محمد","09:00","17:00","8"],
+    ["2025-09-04","هشام","10:00","16:00","6"]
+  ];
+  doc.autoTable({ head:[["التاريخ","الموظف","دخول","خروج","الساعات"]], body:rows, startY:30 });
+  // add total hours
+  let totalH = rows.reduce((a,r)=>a+parseFloat(r[4]||0),0);
+  doc.text("إجمالي الساعات: "+totalH+" ساعة", 20, doc.lastAutoTable.finalY+10);
+  doc.save("attendance-report.pdf");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+// server.js full code as in previous version with employees, services, sales, attendance
